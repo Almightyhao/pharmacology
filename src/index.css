@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* VOICE: calm, curious, precise — a researcher's field atlas
+   IDEA: an orientation map; every island is one thing a new student must know
+   PICTURE: live 3D low-poly islands + Higgsfield clay-render island plates
+   COLOUR: cool paper #eef1f4, navy ink #10213a, capsule coral #e5533d, cobalt #1f6fd1, night #0d1a2e
+   TYPE: Inter / Noto Sans TC with Instrument Serif italic for the second voice */
+
+@theme {
+  --color-paper: #eef1f4;
+  --color-paper-2: #f6f8fa;
+  --color-ink: #10213a;
+  --color-muted: #5d6878;
+  --color-tomato: #e5533d;
+  --color-sea: #1f6fd1;
+  --color-night: #0d1a2e;
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection { background: #e5533d; color: white; }
+  :focus-visible { outline: 2px solid #db6a41; outline-offset: 3px; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.float-plate { animation: floaty 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float-plate, .marquee-track { animation: none !important; }
+}
