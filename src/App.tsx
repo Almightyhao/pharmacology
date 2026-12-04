@@ -277,6 +277,8 @@ function SocialLinks({ dark }: { dark?: boolean }) {
             </span>
             {"qr" in x && x.qr ? (
               <img src={`${import.meta.env.BASE_URL}${x.qr}`} alt={`${x.name} QR code`} loading="lazy" className="mt-3 aspect-square w-full rounded-xl bg-white p-1.5" />
+            ) : "logo" in x && x.logo ? (
+              <img src={`${import.meta.env.BASE_URL}${x.logo}`} alt="國防醫學大學藥理學研究所 所徽" loading="lazy" className="mt-3 aspect-square w-full rounded-xl bg-white object-contain p-2" />
             ) : (
               <span className={cn("mt-3 grid aspect-square w-full place-items-center rounded-xl text-center text-[13px]", dark ? "bg-white/5 text-white/60" : "bg-paper text-muted")}>
                 點擊前往
