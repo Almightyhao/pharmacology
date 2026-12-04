@@ -229,5 +229,5 @@ export const socials = [
   { id: "threads", name: "Threads", handle: "@ndmu_pharmacology", url: "https://www.threads.com/@ndmu_pharmacology", qr: "qr/threads.svg", color: "#101010" },
   { id: "facebook", name: "Facebook", handle: "藥理所 Facebook 社團", url: "https://www.facebook.com/share/g/18m8cGmMYA/", qr: "qr/facebook.svg", color: "#1877f2" },
   { id: "linktree", name: "Linktree", handle: "所有連結一次看", url: "https://linktr.ee/ndmc18152", qr: "qr/linktree.svg", color: "#43e660" },
-  { id: "site", name: "藥理所官網", handle: "國防醫學大學藥理學研究所", url: "https://wwwndmc.ndmutsgh.edu.tw/unit/100014/20", color: "#1f6fd1" },
+  { id: "site", name: "藥理所官網", handle: "國防醫學大學藥理學研究所", url: "https://wwwndmc.ndmutsgh.edu.tw/unit/100014/20", logo: "logo-pharmacology.png", color: "#1f6fd1" },
 ] as const
