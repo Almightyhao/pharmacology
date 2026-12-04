@@ -837,7 +837,7 @@ export default function App() {
                 <SocialIcon id={x.id} className="h-4 w-4" />
               </a>
             ))}
-            <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
+          
           </span>
         </div>
       </footer>
