@@ -18,6 +18,7 @@ import {
   requiredCourses,
   researchAreas,
   scholarships,
+  socials,
   seminar,
   spaces,
   suggestedElectives,
@@ -190,6 +191,102 @@ function SectionHead({
       <div className="relative mx-auto w-[min(220px,58vw)] sm:w-[min(340px,78vw)]">
         {dark && <div className="absolute inset-10 rounded-full bg-sea/25 blur-3xl" />}
         <Plate k={plate} alt="" className={cn("relative w-full", !dark && "mix-blend-multiply")} />
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------ social links ----------------------------- */
+
+function SocialIcon({ id, className }: { id: string; className?: string }) {
+  const c = cn("h-5 w-5", className)
+  switch (id) {
+    case "line":
+      return (
+        <svg viewBox="0 0 24 24" className={c} fill="currentColor" aria-hidden>
+          <path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.4 22 12.8 22 11c0-4.4-4.5-8-10-8Zm-3.6 10.4H6.5a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.4a.5.5 0 0 1 0 1Zm2.1-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0v3.9Zm4.6 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0v3.9Zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v1Z" />
+        </svg>
+      )
+    case "facebook":
+      return (
+        <svg viewBox="0 0 24 24" className={c} fill="currentColor" aria-hidden>
+          <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4A20 20 0 0 0 14.3 4c-2.2 0-3.8 1.3-3.8 3.8v2.7H8v3h2.5V21h3Z" />
+        </svg>
+      )
+    case "instagram":
+      return (
+        <svg viewBox="0 0 24 24" className={c} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      )
+    case "threads":
+      return (
+        <svg viewBox="0 0 24 24" className={c} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <path d="M16.5 11.2c-.3-2.4-1.9-3.7-4.3-3.7-2.6 0-4.2 1.9-4.2 4.5s1.6 4.5 4.1 4.5c2 0 3.3-1.1 3.3-2.7 0-1.7-1.5-2.5-3.4-2.5-1.5 0-2.4.7-2.4 1.6M12 21c5 0 8-3.4 8-9s-3-9-8-9-8 3.4-8 9c0 4 1.8 6.9 4.5 8.2" />
+        </svg>
+      )
+    case "linktree":
+      return (
+        <svg viewBox="0 0 24 24" className={c} fill="currentColor" aria-hidden>
+          <path d="M11 15h2v7h-2zM4 9h5.6L5.7 5.3 7.1 4l3.9 4V2h2v6l3.9-4 1.4 1.3L14.4 9H20v2h-5.6l4 3.9-1.4 1.3L12 10.9l-5 5.3-1.4-1.3 4-3.9H4z" />
+        </svg>
+      )
+    default:
+      return <ArrowUpRight className={c} />
+  }
+}
+
+/** Social links: QR cards on larger screens (scan with your phone), tap buttons on phones */
+function SocialLinks({ dark }: { dark?: boolean }) {
+  return (
+    <div>
+      {/* phones */}
+      <div className="grid grid-cols-2 gap-2 sm:hidden">
+        {socials.map((x) => (
+          <a
+            key={x.id}
+            href={x.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("flex items-center gap-2.5 rounded-2xl px-3.5 py-3 text-[14px] font-semibold", dark ? "bg-white/10 text-white" : "bg-white text-ink")}
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white" style={{ background: x.color }}>
+              <SocialIcon id={x.id} className="h-4 w-4" />
+            </span>
+            {x.name}
+          </a>
+        ))}
+      </div>
+      {/* tablets & desktops */}
+      <div className="hidden gap-3 sm:grid sm:grid-cols-3 lg:grid-cols-6">
+        {socials.map((x) => (
+          <a
+            key={x.id}
+            href={x.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("group flex flex-col rounded-[22px] p-4 transition-transform hover:-translate-y-1", dark ? "bg-white/10 text-white ring-1 ring-white/15" : "bg-white text-ink")}
+          >
+            <span className="flex items-center gap-2">
+              <span className="grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: x.color }}>
+                <SocialIcon id={x.id} className="h-4 w-4" />
+              </span>
+              <span className="text-[14px] font-semibold">{x.name}</span>
+            </span>
+            {"qr" in x && x.qr ? (
+              <img src={`${import.meta.env.BASE_URL}${x.qr}`} alt={`${x.name} QR code`} loading="lazy" className="mt-3 aspect-square w-full rounded-xl bg-white p-1.5" />
+            ) : (
+              <span className={cn("mt-3 grid aspect-square w-full place-items-center rounded-xl text-center text-[13px]", dark ? "bg-white/5 text-white/60" : "bg-paper text-muted")}>
+                點擊前往
+                <br />
+                所網站
+              </span>
+            )}
+            <span className={cn("mt-2 truncate text-[12px]", dark ? "text-white/55" : "text-muted")}>{x.handle}</span>
+          </a>
+        ))}
       </div>
     </div>
   )
@@ -582,7 +679,12 @@ export default function App() {
               入寶山，<span className="font-serif font-normal italic">勿空手還。</span>
             </h2>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+            <div className="reveal mt-10">
+              <p className="mb-3 text-[15px] font-semibold text-white/85">追蹤藥理所</p>
+              <SocialLinks dark />
+            </div>
+
+            <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
               <div className="reveal rounded-[26px] bg-white/10 p-5 ring-1 sm:p-7 ring-white/15 backdrop-blur-md">
                 <p className="flex items-center gap-2 text-2xl font-semibold">
                   <Phone className="h-5 w-5" /> {institute.phone}
@@ -727,7 +829,14 @@ export default function App() {
           <span>
             內容整理自《{institute.nameZh}研究生學習手冊》115 學年度版；如有異動以所辦最新公告為準。
           </span>
-          <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
+          <span className="flex flex-wrap items-center gap-3">
+            {socials.map((x) => (
+              <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.name} title={x.name} className="text-ink/50 transition-colors hover:text-ink">
+                <SocialIcon id={x.id} className="h-4 w-4" />
+              </a>
+            ))}
+            <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
+          </span>
         </div>
       </footer>
     </>
@@ -1167,6 +1276,16 @@ function FaqBlock() {
               </div>
             </dl>
             <ApplyButton className="mt-6" />
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <p className="text-[13px] text-white/50">也可以先在社群上認識我們</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {socials.map((x) => (
+                  <a key={x.id} href={x.url} target="_blank" rel="noopener noreferrer" aria-label={x.name} title={x.name} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
+                    <SocialIcon id={x.id} className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </aside>
         </div>
       </div>
