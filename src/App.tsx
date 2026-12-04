@@ -29,28 +29,24 @@ import {
   admissionsMeta,
   careers,
   careersNote,
-  channels,
+  checklist,
   chenYuanHao,
-  departments,
-  drugPipeline,
-  earlyStart,
-  equipment,
-  exchange,
-  experimentSteps,
-  facultyStories,
-  faq,
-  handmade,
-  keywordIndex,
+  compareRows,
+  departmentGroups,
+  facultyProfiles,
+  faqGroups,
+  headStart,
+  intro,
+  partners,
+  partnersNote,
   phd,
-  pitch,
-  rules,
-  scaleAndRoutine,
-  scales,
-  smallInstitute,
-  strains,
-  timeline,
-  twoYears,
-  welfare,
+  pipeline,
+  quickStats,
+  routes,
+  topicGroups,
+  twoYearPlan,
+  voyageEvents,
+  voyageMonths,
 } from "@/data/admissions"
 
 /* -------------------------------------------------------------------------- */
@@ -67,7 +63,7 @@ const at = (deg: number, y: number, r = RING): [number, number, number] => [
 const ISLANDS: IslandSpot[] = [
   { id: "port", kind: "port", num: "01", label: "招生港", labelEn: "Admissions", section: "admissions", position: at(37, -0.3, 9.4), radius: 1.3, summary: "116 學年度碩士班招生：甄試 9 名、一般考試 2 名。名額、時程、報考資格、評分方式與常見問題。" },
   { id: "welcome", kind: "home", num: "02", label: "迎新廣場", labelEn: "Welcome", section: "welcome", position: [0, 0, 0], radius: 2.2, summary: "上岸後的第一站：所長的話、教育宗旨，以及四大核心能力：知識、邏輯、語文、品德。" },
-  { id: "faculty", kind: "lab", num: "03", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "你報的是老師，不是所。用關鍵字找到想追兩年的研究方向。" },
+  { id: "faculty", kind: "lab", num: "03", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "8 位老師的研究主題地圖：神經、心血管、代謝、藥物開發、影像與資料。" },
   { id: "courses", kind: "academy", num: "04", label: "課程書院", labelEn: "Courses", section: "courses", position: at(66, -0.4), radius: 1.35, summary: "必修 19 ＋ 選修 11，最低畢業 30 學分；建議先修哪些課。" },
   { id: "advisor", kind: "lighthouse", num: "05", label: "導師燈塔", labelEn: "Advisor", section: "advisor", position: at(117, 0.4), radius: 1.25, summary: "開學前選指導教授：先參觀實驗室，再填 5 個志願。" },
   { id: "seminar", kind: "seminar", num: "06", label: "專題講堂", labelEn: "Seminar", section: "seminar", position: at(168, -0.6), radius: 1.35, summary: "每學期 1～2 次專題報告，報告前 4 週找老師、前 1 週公布摘要。" },
@@ -77,10 +73,10 @@ const ISLANDS: IslandSpot[] = [
 ]
 
 const NAV_SAIL = [
-  { href: "#admissions", label: "招生簡章" },
-  { href: "#life", label: "研究日常" },
+  { href: "#admissions", label: "招生資訊" },
   { href: "#faculty", label: "師資" },
-  { href: "#path", label: "兩年與出路" },
+  { href: "#life", label: "研究航圖" },
+  { href: "#path", label: "兩年與之後" },
   { href: "#faq", label: "FAQ" },
   { href: "#scholarships", label: "獎學金" },
 ]
@@ -739,10 +735,10 @@ export default function App() {
 }
 
 /* ========================================================================== */
-/*  01 招生港 blocks (content from the 116 招生專區 page)                        */
+/*  01 招生港 blocks                                                            */
 /* ========================================================================== */
 
-const SAIL_ORDER = ["admissions", "life", "faculty", "path", "faq", "scholarships", "welcome", "journey", "courses", "advisor", "seminar", "spaces", "graduation", "contact"]
+const SAIL_ORDER = ["admissions", "faculty", "life", "path", "faq", "scholarships", "welcome", "journey", "courses", "advisor", "seminar", "spaces", "graduation", "contact"]
 const DOCKED_ORDER = ["welcome", "journey", "faculty", "courses", "advisor", "seminar", "spaces", "scholarships", "graduation", "admissions", "life", "path", "faq", "contact"]
 
 function ApplyButton({ className }: { className?: string }) {
@@ -758,112 +754,200 @@ function ApplyButton({ className }: { className?: string }) {
   )
 }
 
+const TRACK_COLOR: Record<string, string> = { 甄試: "bg-sea", 一般考試: "bg-tomato", 新生: "bg-ink" }
+
+/** 航程表：一條 9 月到隔年 8 月的時間軸 */
+function VoyageChart() {
+  const tracks = ["甄試", "一般考試", "新生"]
+  const pct = (m: number) => `${(m / 12) * 100}%`
+  return (
+    <div className="reveal rounded-[28px] bg-white p-5 sm:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-xl font-semibold">航程表：115 年 9 月 → 116 年 8 月</h3>
+        <p className="text-[13px] text-muted">日期以官方招生簡章為準</p>
+      </div>
+
+      {/* wide screens: one horizontal chart */}
+      <div className="mt-8 hidden md:block">
+        <div className="relative ml-24 grid grid-cols-12 border-b border-ink/10 pb-2 text-[12px] text-muted">
+          {voyageMonths.map((m) => (
+            <span key={m}>{m}</span>
+          ))}
+        </div>
+        {tracks.map((t) => (
+          <div key={t} className="relative flex h-[76px] items-center border-b border-dashed border-ink/10 last:border-0">
+            <span className="w-24 shrink-0 text-[14px] font-semibold">{t}</span>
+            <div className="relative h-full flex-1">
+              {voyageEvents
+                .filter((e) => e.track === t)
+                .map((e) => (
+                  <div key={e.label + e.date} className="absolute top-1/2 -translate-y-1/2" style={{ left: pct(e.month), width: e.end ? `calc(${pct(e.end - e.month)})` : undefined }}>
+                    {e.end ? (
+                      <span className={cn("block h-2.5 rounded-full opacity-80", TRACK_COLOR[t])} />
+                    ) : (
+                      <span className={cn("block h-3.5 w-3.5 -translate-x-1/2 rounded-full ring-4 ring-white", TRACK_COLOR[t])} />
+                    )}
+                    <span className={cn("absolute whitespace-nowrap text-[12px] leading-tight", e.end ? "left-0 top-4" : e.up ? "-translate-x-1/2 bottom-5" : "-translate-x-1/2 top-5")}>
+                      <b className="block font-semibold text-ink">{e.label}</b>
+                      <span className="tabular-nums text-muted">{e.date}</span>
+                    </span>
+                  </div>
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* phones: a simple list per track */}
+      <div className="mt-6 grid gap-5 md:hidden">
+        {tracks.map((t) => (
+          <div key={t}>
+            <p className="flex items-center gap-2 text-[14px] font-semibold">
+              <span className={cn("h-2.5 w-2.5 rounded-full", TRACK_COLOR[t])} />
+              {t}
+            </p>
+            <ul className="mt-2 divide-y divide-ink/8 rounded-2xl bg-paper px-4">
+              {voyageEvents
+                .filter((e) => e.track === t)
+                .map((e) => (
+                  <li key={e.label + e.date} className="flex justify-between gap-3 py-2.5 text-[14px]">
+                    <span>{e.label}</span>
+                    <span className="tabular-nums text-muted">{e.date}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Checklist() {
+  const [done, setDone] = React.useState<boolean[]>(() => checklist.map(() => false))
+  const count = done.filter(Boolean).length
+  return (
+    <div className="reveal rounded-[28px] bg-ink p-6 text-white sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-xl font-semibold">報名前檢查清單</h3>
+        <span className="rounded-full bg-white/10 px-3 py-1 text-[13px] tabular-nums">
+          {count} / {checklist.length}
+        </span>
+      </div>
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+        <span className="block h-full rounded-full bg-tomato transition-[width] duration-300" style={{ width: `${(count / checklist.length) * 100}%` }} />
+      </div>
+      <ul className="mt-5 grid gap-2">
+        {checklist.map((c, i) => (
+          <li key={c}>
+            <label className="flex cursor-pointer gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/[0.06]">
+              <input
+                type="checkbox"
+                checked={done[i]}
+                onChange={() => setDone((d) => d.map((x, k) => (k === i ? !x : x)))}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[#e5533d]"
+              />
+              <span className={cn("text-[15px] leading-relaxed", done[i] ? "text-white/45 line-through" : "text-white/85")}>{c}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function AdmissionsBlock() {
   return (
     <section id="admissions" className="px-5 py-20 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-[1240px]">
-        <SectionHead
-          n="01"
-          label={`招生港 · ${admissionsMeta.year}碩士班招生`}
-          title="Your next breakthrough"
-          em="starts here."
-          lead={pitch.zh}
-          plate="island-port"
-        />
-        <ul className="reveal mt-8 flex flex-wrap gap-2">
-          {pitch.fields.map((f) => (
-            <li key={f} className="rounded-full bg-white px-3.5 py-2 text-[14px] font-medium text-ink/80">
-              {f}
-            </li>
-          ))}
-        </ul>
+        <SectionHead n="01" label={`招生港 · ${admissionsMeta.year}碩士班`} title="碩士班招生，" em="一頁看懂。" lead={intro} plate="island-port" />
 
-        {/* two channels */}
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {channels.map((c) => (
-            <article key={c.name} className="reveal flex flex-col rounded-[28px] bg-white p-6 sm:p-8">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[13px] text-muted">{c.type}</p>
-                  <h3 className="mt-1 text-2xl font-semibold">{c.name}</h3>
-                </div>
-                <p className="text-right">
-                  <span className="text-[clamp(2.8rem,6vw,4rem)] font-semibold leading-none tracking-tight text-tomato">{c.seats}</span>
-                  <span className="ml-1 text-[14px] text-muted">名</span>
-                </p>
-              </div>
-              <p className="mt-3 text-[15px] text-muted">{c.note}</p>
-              {/* score split bar */}
-              <div className="mt-6 flex h-3 overflow-hidden rounded-full" aria-hidden>
-                {c.scoring.map((x, i) => (
-                  <span key={x.part} style={{ width: `${x.pct}%` }} className={i === 0 ? "bg-sea" : "bg-tomato"} />
-                ))}
-              </div>
-              <dl className="mt-4 space-y-4">
-                {c.scoring.map((x, i) => (
-                  <div key={x.part}>
-                    <dt className="flex items-center gap-2 text-[15px] font-semibold">
-                      <span className={cn("h-2.5 w-2.5 rounded-full", i === 0 ? "bg-sea" : "bg-tomato")} />
-                      {x.part} <span className="text-muted">{x.pct}%</span>
-                    </dt>
-                    <dd className="mt-1 text-[14px] leading-relaxed text-muted">{x.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
+        {/* quick numbers */}
+        <dl className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {quickStats.map((x) => (
+            <div key={x.label} className="reveal rounded-[24px] bg-white p-5 sm:p-6">
+              <dt className="text-[13px] text-muted">{x.label}</dt>
+              <dd className="mt-3">
+                <span className="text-[clamp(2.4rem,5vw,3.6rem)] font-semibold leading-none tracking-tight">{x.value}</span>
+                <span className="ml-1 text-[15px] text-muted">{x.unit}</span>
+                <p className="mt-2 text-[13px] leading-snug text-muted">{x.note}</p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* comparison: stacked on phones */}
+        <div className="reveal mt-5 divide-y divide-ink/8 rounded-[24px] bg-white px-5 sm:hidden">
+          {compareRows.map((r) => (
+            <div key={r.item} className="py-3.5">
+              <p className="text-[13px] font-semibold text-muted">{r.item}</p>
+              <p className="mt-1.5 flex gap-2 text-[14px] leading-relaxed">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sea" />
+                <span>
+                  <b className="font-semibold">甄試　</b>
+                  {r.a}
+                </span>
+              </p>
+              <p className="mt-1 flex gap-2 text-[14px] leading-relaxed">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tomato" />
+                <span>
+                  <b className="font-semibold">一般　</b>
+                  {r.b}
+                </span>
+              </p>
+            </div>
           ))}
         </div>
-
-        {/* timeline */}
-        <div className="reveal mt-5 rounded-[28px] bg-ink p-6 text-white sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="text-xl font-semibold">重要時程</h3>
-            <p className="text-[13px] text-white/50">實際日期以官方招生簡章為準</p>
+        {/* comparison table */}
+        <div className="reveal mt-5 hidden overflow-hidden rounded-[28px] bg-white sm:block">
+          <div className="grid grid-cols-[6.5rem_1fr_1fr] border-b border-ink/10 bg-paper/60 text-[13px] font-semibold sm:grid-cols-[9rem_1fr_1fr]">
+            <span className="p-4 text-muted">兩條管道</span>
+            <span className="flex items-center gap-2 p-4">
+              <span className="h-2.5 w-2.5 rounded-full bg-sea" /> 甄試入學
+            </span>
+            <span className="flex items-center gap-2 p-4">
+              <span className="h-2.5 w-2.5 rounded-full bg-tomato" /> 一般考試入學
+            </span>
           </div>
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr_0.7fr]">
-            {timeline.map((t) => (
-              <div key={t.track}>
-                <p className="text-[13px] font-semibold text-sea">{t.track}</p>
-                <ol className="mt-3 border-l border-white/15">
-                  {t.steps.map((st) => (
-                    <li key={st.what + st.date} className="relative pb-4 pl-5 last:pb-0">
-                      <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-tomato" />
-                      <p className="text-[15px] font-semibold tabular-nums">{st.date}</p>
-                      <p className="text-[14px] text-white/65">{st.what}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* eligibility */}
-        <div className="reveal mt-5 rounded-[28px] bg-white p-6 sm:p-8">
-          <h3 className="text-xl font-semibold">報考資格：22 個相關學系</h3>
-          <p className="mt-1 text-[14px] text-muted">下列相關學系畢業，或具同等學力經審查認可者。</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {departments.map((d) => (
-              <li key={d} className="rounded-full bg-paper px-3 py-1.5 text-[14px] text-ink/80">
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {rules.map((r) => (
-            <div key={r.k} className="reveal rounded-[24px] bg-white p-6">
-              <p className="text-[13px] font-semibold text-sea">{r.k}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{r.v}</p>
+          {compareRows.map((r) => (
+            <div key={r.item} className="grid grid-cols-[6.5rem_1fr_1fr] border-b border-ink/8 last:border-0 sm:grid-cols-[9rem_1fr_1fr]">
+              <span className="p-4 text-[13px] font-semibold text-muted">{r.item}</span>
+              <span className="p-4 text-[14px] leading-relaxed sm:text-[15px]">{r.a}</span>
+              <span className="p-4 text-[14px] leading-relaxed sm:text-[15px]">{r.b}</span>
             </div>
           ))}
         </div>
 
+        <div className="mt-5">
+          <VoyageChart />
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+          <div className="reveal rounded-[28px] bg-white p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">哪些學系可以報考？</h3>
+            <p className="mt-1 text-[14px] text-muted">以下 22 個相關學系畢業，或具同等學力經審查認可。</p>
+            <div className="mt-5 grid gap-4">
+              {departmentGroups.map((g) => (
+                <div key={g.group}>
+                  <p className="text-[13px] font-semibold text-sea">{g.group}</p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {g.items.map((d) => (
+                      <li key={d} className="rounded-full bg-paper px-3 py-1.5 text-[14px] text-ink/80">
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Checklist />
+        </div>
+
         <div className="reveal mt-8 flex flex-wrap items-center gap-3">
           <ApplyButton />
-          <a href={admissionsMeta.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-semibold ring-1 ring-ink/10">
-            官方招生專區 <ArrowUpRight className="h-4 w-4" />
+          <a href={admissionsMeta.officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-semibold ring-1 ring-ink/10">
+            所網站招生資訊 <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -871,330 +955,338 @@ function AdmissionsBlock() {
   )
 }
 
+/** 研究航圖：三種路徑、新藥開發、國際航線 */
 function LifeBlock() {
   return (
     <section id="life" className="bg-night px-5 py-20 text-white sm:px-8 sm:py-32">
       <div className="mx-auto max-w-[1240px]">
         <Label n="01" dark>
-          招生港 · 研究日常
+          招生港 · 研究航圖
         </Label>
         <h2 className="reveal mt-6 text-[clamp(2.1rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-          這是一個小所。
+          三條研究航線，
           <br />
-          <span className="font-serif font-normal italic text-white/80">但這裡的人去過的地方不小。</span>
+          <span className="font-serif font-normal italic text-white/80">挑一條適合你的。</span>
         </h2>
-        <p className="reveal mt-6 max-w-[58ch] text-[16px] leading-[1.85] text-white/65">{smallInstitute.lead}</p>
-        <ul className="mt-10 grid gap-3 md:grid-cols-2">
-          {smallInstitute.people.map((p) => (
-            <li key={p.name} className="reveal rounded-[22px] bg-white/[0.05] p-5 ring-1 ring-white/10">
-              <p className="font-semibold">{p.name}</p>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{p.path}</p>
-            </li>
-          ))}
-        </ul>
+        <p className="reveal mt-6 max-w-[60ch] text-[16px] leading-[1.85] text-white/65">
+          同一個藥理問題，可以在培養皿裡、在動物身上，或在大量臨床資料中找答案。很多實驗室會同時用上兩種以上的方法。
+        </p>
 
-        {/* three scales */}
-        <h3 className="reveal mt-16 text-2xl font-semibold">研究在三個尺度上進行</h3>
-        <p className="reveal mt-2 max-w-[60ch] text-[15px] leading-relaxed text-white/60">同一個問題，可以從細胞、從動物、也可以從人的資料切進去。多數實驗室同時橫跨兩到三個尺度。</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {scales.map((x) => (
-            <div key={x.n} className="reveal rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <p className="font-serif text-lg italic text-tomato">{x.n}</p>
-              <p className="mt-1 text-xl font-semibold">{x.name}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/70">{x.desc}</p>
-              <p className="mt-4 text-[14px] font-semibold text-sea">{x.note}</p>
-            </div>
-          ))}
+        <div className="reveal mt-10 overflow-x-auto rounded-[26px] ring-1 ring-white/10">
+          <table className="w-full min-w-[640px] text-left">
+            <thead>
+              <tr className="bg-white/[0.06] text-[13px] text-white/55">
+                <th className="p-4 font-medium">航線</th>
+                <th className="p-4 font-medium">會做的事</th>
+                <th className="p-4 font-medium">適合誰</th>
+                <th className="p-4 font-medium">要碰動物嗎</th>
+              </tr>
+            </thead>
+            <tbody>
+              {routes.map((r) => (
+                <tr key={r.name} className="border-t border-white/10 align-top">
+                  <td className="p-4">
+                    <p className="font-serif text-[15px] italic text-tomato">{r.tag}</p>
+                    <p className="text-[17px] font-semibold">{r.name}</p>
+                  </td>
+                  <td className="p-4 text-[15px] leading-relaxed text-white/75">{r.what}</td>
+                  <td className="p-4 text-[15px] leading-relaxed text-white/75">{r.fit}</td>
+                  <td className="p-4 text-[15px] leading-relaxed text-sea">{r.animals}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
-        {/* drug pipeline */}
-        <div className="reveal mt-5 rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10 sm:p-8">
-          <h3 className="text-xl font-semibold">{drugPipeline.title}</h3>
-          <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-white/65">{drugPipeline.lead}</p>
-          <ol className="mt-5 flex flex-wrap items-center gap-2">
-            {drugPipeline.steps.map((st, i) => (
-              <li key={st} className="flex items-center gap-2">
-                <span className="rounded-full bg-white/10 px-4 py-2 text-[14px] font-semibold">{st}</span>
-                {i < drugPipeline.steps.length - 1 && <ArrowRight className="h-4 w-4 text-tomato" />}
+        <div className="reveal mt-5 rounded-[26px] bg-white/[0.05] p-6 ring-1 ring-white/10 sm:p-8">
+          <h3 className="text-xl font-semibold">{pipeline.title}</h3>
+          <p className="mt-2 max-w-[70ch] text-[15px] leading-relaxed text-white/65">{pipeline.text}</p>
+          <ol className="mt-6 grid gap-3 sm:grid-cols-4">
+            {pipeline.stops.map((st, i) => (
+              <li key={st} className="relative rounded-2xl bg-white/[0.06] p-4">
+                <span className="font-serif text-2xl italic text-tomato">{i + 1}</span>
+                <p className="mt-1 text-[15px] font-semibold">{st}</p>
               </li>
             ))}
           </ol>
         </div>
 
-        {/* handmade equipment */}
-        <div className="mt-16 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-          <div className="reveal">
-            <p className="text-[13px] font-semibold text-tomato">實話實說</p>
-            <h3 className="mt-2 text-2xl font-semibold">{handmade.title}</h3>
-            <p className="mt-4 text-[15px] leading-[1.9] text-white/70">{handmade.story}</p>
-            <p className="mt-4 text-[15px] leading-[1.9] text-white/70">
-              <span className="font-semibold text-white">為什麼不用買的？</span>
-              {handmade.why}
-            </p>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {handmade.more.map((x) => (
-              <li key={x.name} className="reveal rounded-[22px] bg-white/[0.05] p-5 ring-1 ring-white/10">
-                <p className="font-semibold">{x.name}</p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{x.desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* strains */}
-        <h3 className="reveal mt-16 text-2xl font-semibold">有些問題，要有對的動物才問得出來</h3>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {strains.map((x) => (
-            <article key={x.name} className="reveal rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <p className="font-serif text-lg italic text-tomato">{x.kind}</p>
-              <p className="mt-1 text-lg font-semibold">{x.name}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/70">{x.desc}</p>
-              <p className="mt-4 rounded-2xl bg-white/[0.06] p-4 text-[14px] leading-relaxed text-white/85">
-                <span className="font-semibold text-sea">可以問的問題　</span>
-                {x.q}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        {/* one experiment */}
-        <h3 className="reveal mt-16 text-2xl font-semibold">一場實驗，長什麼樣子</h3>
-        <p className="reveal mt-2 text-[15px] text-white/60">足底打一針 carrageenan 引發急性發炎，再問牠痛不痛。</p>
-        <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {experimentSteps.map((x) => (
-            <li key={x.n} className="reveal rounded-[22px] bg-white/[0.05] p-5 ring-1 ring-white/10">
-              <p className="text-[12px] font-semibold text-sea">{x.n}</p>
-              <p className="mt-2 text-lg font-semibold">{x.t}</p>
-              <p className="mt-1 text-[14px] text-white/65">{x.d}</p>
+        <h3 className="reveal mt-16 text-2xl font-semibold">國際航線</h3>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {partners.map((p) => (
+            <li key={p.name} className="reveal rounded-[22px] bg-white/[0.05] p-5 ring-1 ring-white/10">
+              <span className="inline-grid h-9 w-9 place-items-center rounded-full bg-white/10 text-[12px] font-semibold tracking-wide">{p.flag}</span>
+              <p className="mt-3 text-[13px] text-white/55">{p.country}</p>
+              <p className="font-semibold">{p.name}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-white/65">{p.what}</p>
             </li>
           ))}
-        </ol>
-        <p className="reveal mt-4 rounded-[22px] bg-tomato/15 p-5 text-[15px] leading-relaxed text-white/85 ring-1 ring-tomato/30">
-          <span className="font-semibold text-white">照顧與測量，同一隻手做兩件事。</span>
-          {welfare}
-        </p>
-
-        {/* equipment */}
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {equipment.map((g) => (
-            <div key={g.group} className="reveal rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <p className="font-semibold">{g.group}</p>
-              <ul className="mt-3 space-y-2 text-[14px] text-white/70">
-                {g.items.map((it) => (
-                  <li key={it} className="flex gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-sea" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* international */}
-        <h3 className="reveal mt-16 text-2xl font-semibold">國際交流</h3>
-        <p className="reveal mt-2 max-w-[62ch] text-[15px] leading-relaxed text-white/60">{exchange.lead}</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {exchange.partners.map((x) => (
-            <article key={x.name} className="reveal rounded-[24px] bg-white/[0.05] p-6 ring-1 ring-white/10">
-              <p className="font-serif text-lg italic text-tomato">{x.country}</p>
-              <p className="mt-1 text-lg font-semibold">{x.name}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/70">{x.desc}</p>
-            </article>
-          ))}
-        </div>
-        <p className="reveal mt-4 text-[15px] leading-relaxed text-white/65">{exchange.more}</p>
+        </ul>
+        <p className="reveal mt-4 max-w-[75ch] text-[15px] leading-relaxed text-white/65">{partnersNote}</p>
       </div>
     </section>
   )
 }
 
+/** 從入學到畢業之後 */
 function PathBlock() {
+  const [stop, setStop] = React.useState(0)
+  const cur = twoYearPlan[stop]
   return (
     <section id="path" className="px-5 py-20 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-[1240px]">
-        <Label n="01">招生港 · 碩士班的兩年</Label>
+        <Label n="01">招生港 · 兩年與之後</Label>
         <h2 className="reveal mt-6 text-[clamp(2.1rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-          從完全不會，
+          讀兩年碩士，
           <br />
-          <span className="font-serif font-normal italic">到自己講完一場。</span>
+          <span className="font-serif font-normal italic">大概會是這樣。</span>
         </h2>
-        <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {twoYears.map((x) => (
-            <li key={x.when} className="reveal rounded-[24px] bg-white p-6">
-              <p className="text-[12px] font-semibold text-sea">{x.when}</p>
-              <p className="mt-2 text-lg font-semibold leading-snug">{x.t}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">{x.d}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="reveal mt-5 rounded-[24px] bg-ink p-6 text-[15px] leading-relaxed text-white/80 sm:p-7">
-          <span className="font-semibold text-white">十幾個人，一間會議室。</span>
-          {scaleAndRoutine}
-        </p>
 
-        <h3 className="reveal mt-16 text-2xl font-semibold">兩年之後，你會去哪裡？</h3>
-        <p className="reveal mt-2 text-[15px] text-muted">歷屆畢業生現在在做的事：</p>
-        <ul className="reveal mt-5 flex flex-wrap gap-2">
-          {careers.map((c) => (
-            <li key={c} className="rounded-full bg-white px-3.5 py-2 text-[14px] font-medium text-ink/80">
-              {c}
-            </li>
-          ))}
-        </ul>
-        <p className="reveal mt-5 max-w-[70ch] text-[15px] leading-relaxed text-muted">{careersNote}</p>
-
-        <h3 className="reveal mt-16 text-2xl font-semibold">提早開始：不用等到大四才第一次走進實驗室</h3>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {earlyStart.map((x, i) => (
-            <li key={x.t} className="reveal rounded-[24px] bg-white p-6">
-              <span className="font-serif text-3xl italic text-tomato">0{i + 1}</span>
-              <p className="mt-3 text-lg font-semibold">{x.t}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{x.d}</p>
-              <p className="mt-3 text-[14px] font-semibold text-sea">{x.tip}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="reveal mt-5 rounded-[24px] bg-white p-6 sm:p-8">
-          <h3 className="text-xl font-semibold">碩士之後，想繼續往下走，路是通的</h3>
-          <p className="mt-2 max-w-[75ch] text-[15px] leading-relaxed text-muted">{phd.lead}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {phd.links.map((l) => (
-              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-paper px-4 text-[14px] font-semibold hover:bg-ink hover:text-white">
-                {l.name} <ArrowUpRight className="h-4 w-4" />
-              </a>
+        {/* interactive stepper */}
+        <div className="reveal mt-12 rounded-[28px] bg-white p-5 sm:p-8">
+          <div role="tablist" className="flex gap-1 overflow-x-auto rounded-full bg-paper p-1">
+            {twoYearPlan.map((x, i) => (
+              <button
+                key={x.stop}
+                role="tab"
+                type="button"
+                aria-selected={stop === i}
+                onClick={() => setStop(i)}
+                className={cn("h-10 shrink-0 grow rounded-full px-4 text-[14px] font-semibold transition-colors", stop === i ? "bg-ink text-white" : "text-ink/60 hover:text-ink")}
+              >
+                {x.stop}
+              </button>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8">
+            <p className="font-serif text-[clamp(3rem,8vw,5rem)] italic leading-none text-tomato">{cur.focus}</p>
+            <p className="max-w-[56ch] text-[17px] leading-relaxed text-ink/80">{cur.text}</p>
+          </div>
+          <div className="mt-6 flex gap-1.5" aria-hidden>
+            {twoYearPlan.map((x, i) => (
+              <span key={x.stop} className={cn("h-1.5 flex-1 rounded-full", i <= stop ? "bg-tomato" : "bg-ink/10")} />
             ))}
           </div>
         </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+          <div className="reveal rounded-[28px] bg-white p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">畢業生去了哪裡</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {careers.map((c) => (
+                <li key={c} className="rounded-full bg-paper px-3.5 py-2 text-[14px] text-ink/80">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{careersNote}</p>
+          </div>
+          <div className="reveal rounded-[28px] bg-white p-6 sm:p-8">
+            <h3 className="text-xl font-semibold">還想往上讀</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{phd.text}</p>
+            <div className="mt-5 grid gap-2">
+              {phd.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-2xl bg-paper px-4 py-3 text-[15px] font-semibold">
+                  {l.name}
+                  <ArrowUpRight className="h-4 w-4 opacity-50 transition-transform group-hover:-translate-y-0.5" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <h3 className="reveal mt-16 text-2xl font-semibold">想提早準備？三個時間點</h3>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+          {headStart.map((x, i) => (
+            <li key={x.title} className="reveal flex gap-4 rounded-[24px] bg-white p-6">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sea text-[15px] font-semibold text-white">{i + 1}</span>
+              <div>
+                <p className="text-lg font-semibold">{x.title}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{x.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
 }
 
 function FaqBlock() {
+  const [g, setG] = React.useState(0)
   return (
     <section id="faq" className="bg-paper-2 px-5 py-20 sm:px-8 sm:py-32">
-      <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          <Label n="01">招生港 · FAQ</Label>
-          <h2 className="reveal mt-6 text-[clamp(2.1rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-            大家真的會問的，
-            <br />
-            <span className="font-serif font-normal italic">先說在前面。</span>
-          </h2>
-          <div className="reveal mt-8 rounded-[24px] bg-ink p-6 text-white">
-            <p className="text-[13px] text-white/55">先來走一趟，再決定要不要報</p>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/80">看網頁決定不了一個實驗室適不適合你。來看看環境、跟老師和學長姐聊三十分鐘，平日都可以安排。</p>
-            <p className="mt-4 font-semibold">{admissionsMeta.contact.name}</p>
-            <p className="text-[15px] text-white/80">{admissionsMeta.contact.phone}</p>
-            <p className="mt-2 text-[14px] text-white/60">
-              {admissionsMeta.address}
-              <br />
-              {admissionsMeta.transit}
-            </p>
-            <ApplyButton className="mt-5" />
+      <div className="mx-auto max-w-[1240px]">
+        <Label n="01">招生港 · 常見問題</Label>
+        <h2 className="reveal mt-6 text-[clamp(2.1rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+          報考前，
+          <br />
+          <span className="font-serif font-normal italic">你可能想問。</span>
+        </h2>
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_0.8fr]">
+          <div className="reveal rounded-[26px] bg-white p-4 sm:p-6">
+            <div role="tablist" className="flex gap-1 rounded-full bg-paper p-1">
+              {faqGroups.map((x, i) => (
+                <button
+                  key={x.group}
+                  role="tab"
+                  type="button"
+                  aria-selected={g === i}
+                  onClick={() => setG(i)}
+                  className={cn("h-10 flex-1 rounded-full text-[14px] font-semibold transition-colors", g === i ? "bg-ink text-white" : "text-ink/60 hover:text-ink")}
+                >
+                  {x.group}
+                </button>
+              ))}
+            </div>
+            <div className="mt-2 divide-y divide-ink/10 px-1 sm:px-2">
+              {faqGroups[g].items.map((f) => (
+                <details key={f.q} className="group py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <Plus className="h-4 w-4 shrink-0 text-tomato transition-transform group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="divide-y divide-ink/10 rounded-[26px] bg-white px-5 sm:px-7">
-          {faq.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-1 text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <Plus className="h-4 w-4 shrink-0 text-tomato transition-transform group-open:rotate-45" />
-              </summary>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.a}</p>
-            </details>
-          ))}
+          <aside className="reveal rounded-[26px] bg-ink p-6 text-white sm:p-7">
+            <p className="text-lg font-semibold">想來實驗室看看？</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">平日都可以預約參觀，順便和老師、學長姐聊聊。看過環境再決定，最準。</p>
+            <dl className="mt-5 space-y-3 text-[15px]">
+              <div>
+                <dt className="text-[13px] text-white/50">聯絡窗口</dt>
+                <dd className="font-semibold">{admissionsMeta.contact.name}</dd>
+                <dd className="text-white/80">{admissionsMeta.contact.phone}</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-white/50">地點</dt>
+                <dd className="text-white/80">{admissionsMeta.address}</dd>
+                <dd className="text-[14px] text-white/55">{admissionsMeta.transit}</dd>
+              </div>
+            </dl>
+            <ApplyButton className="mt-6" />
+          </aside>
         </div>
       </div>
     </section>
   )
 }
 
-/** 03 師資研究島, with the "你報的是老師，不是所" keyword index */
+/** 03 師資研究島：研究主題地圖 */
 function FacultyBlock() {
-  const [kw, setKw] = React.useState<string | null>(null)
+  const [topic, setTopic] = React.useState<string | null>(null)
   const people = [
     ...faculty.map((f) => {
-      const key = f.name.split(" ")[0]
-      const st = facultyStories[key]
-      return { ...f, story: st?.story, keywords: st?.keywords ?? [], email: st?.email }
+      const p = facultyProfiles[f.name.split(" ")[0]]
+      return { ...f, ask: p?.ask, topics: p?.topics ?? [], abroad: p?.abroad, email: p?.email, extra: p?.extra }
     }),
-    { name: chenYuanHao.name, title: chenYuanHao.title, phd: chenYuanHao.phd, focus: [] as string[], room: chenYuanHao.room, ext: chenYuanHao.ext, story: chenYuanHao.story, keywords: chenYuanHao.keywords, email: undefined as string | undefined, note: undefined as string | undefined, isNew: false },
+    {
+      name: chenYuanHao.name,
+      title: chenYuanHao.title,
+      phd: chenYuanHao.phd,
+      focus: [] as string[],
+      room: chenYuanHao.room,
+      ext: chenYuanHao.ext,
+      ask: chenYuanHao.ask,
+      topics: chenYuanHao.topics,
+      abroad: chenYuanHao.abroad,
+      email: undefined as string | undefined,
+      extra: undefined as string | undefined,
+      note: undefined as string | undefined,
+      isNew: false,
+    },
   ]
-  const matches = (ks: string[]) => !kw || ks.some((k) => k === kw || kw.includes(k) || k.includes(kw))
+  const hit = (ts: string[]) => !topic || ts.includes(topic)
+  const sorted = [...people].sort((a, b) => Number(hit(b.topics)) - Number(hit(a.topics)))
+  const count = topic ? people.filter((p) => p.topics.includes(topic)).length : people.length
   return (
     <section id="faculty" className="px-5 py-20 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-[1240px]">
         <SectionHead
           n="03"
           label="師資研究島 · Faculty"
-          title="你報的是老師，"
-          em="不是所。"
-          lead="不同實驗室，問不同的問題。先找到你會想追兩年的那一個方向，再去找那位老師。點下面的關鍵字，看看哪位老師在做。"
+          title="選研究所，"
+          em="其實是在選老師。"
+          lead="每間實驗室問的問題都不一樣。先從主題地圖挑你有興趣的方向，看看是哪幾位老師在做，再寫信或約時間去聊。"
           plate="island-faculty"
         />
 
-        <div className="reveal mt-10 rounded-[26px] bg-white p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[13px] font-semibold text-muted">KEYWORD INDEX</p>
-            {kw && (
-              <button type="button" onClick={() => setKw(null)} className="inline-flex h-9 items-center gap-1 rounded-full bg-paper px-3 text-[13px] font-semibold">
-                <X className="h-3.5 w-3.5" /> 清除「{kw}」
-              </button>
-            )}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {keywordIndex.map((k) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={kw === k}
-                onClick={() => setKw(kw === k ? null : k)}
-                className={cn("rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors", kw === k ? "bg-tomato text-white" : "bg-paper text-ink/75 hover:bg-ink/10")}
-              >
-                {k}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {[...people].sort((a, b) => Number(matches(b.keywords)) - Number(matches(a.keywords))).map((f) => {
-            const on = matches(f.keywords)
-            return (
-              <article key={f.name} className={cn("rounded-[26px] bg-white p-6 transition-opacity duration-300 sm:p-7", !on && "opacity-30")}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-semibold">
-                    {f.name}
-                    {f.isNew && <span className="ml-2 rounded-full bg-tomato/12 px-2 py-0.5 align-middle text-[12px] font-semibold text-tomato">新進</span>}
-                  </h3>
-                  <span className="text-[14px] text-muted">{f.title}</span>
+        <div className="mt-10 grid gap-5 lg:grid-cols-[300px_1fr]">
+          {/* topic map */}
+          <aside className="reveal h-fit rounded-[26px] bg-white p-5 lg:sticky lg:top-24">
+            <div className="flex items-center justify-between">
+              <p className="text-[15px] font-semibold">研究主題地圖</p>
+              {topic && (
+                <button type="button" onClick={() => setTopic(null)} className="inline-flex h-8 items-center gap-1 rounded-full bg-paper px-3 text-[12px] font-semibold">
+                  <X className="h-3 w-3" /> 全部
+                </button>
+              )}
+            </div>
+            <p className="mt-1 text-[13px] text-muted">{topic ? `「${topic}」：${count} 位老師` : `共 ${people.length} 位老師`}</p>
+            <div className="mt-4 space-y-4">
+              {topicGroups.map((g) => (
+                <div key={g.group}>
+                  <p className="text-[12px] font-semibold text-sea">{g.group}</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {g.topics.map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        aria-pressed={topic === t}
+                        onClick={() => setTopic(topic === t ? null : t)}
+                        className={cn("rounded-full px-2.5 py-1 text-[13px] transition-colors", topic === t ? "bg-tomato text-white" : "bg-paper text-ink/75 hover:bg-ink/10")}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <p className="mt-1 text-[14px] text-muted">{f.phd}</p>
-                {f.note && <p className="mt-1 text-[13px] text-ink/50">{f.note}</p>}
-                {f.story && <p className="mt-4 text-[15px] leading-[1.8] text-ink/80">{f.story}</p>}
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {(f.keywords.length ? f.keywords : f.focus).map((x) => (
-                    <li key={x} className={cn("rounded-full px-3 py-1.5 text-[13px]", kw && (x === kw || kw.includes(x) || x.includes(kw)) ? "bg-tomato text-white" : "bg-paper text-ink/80")}>
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
-                  <span>辦公室 {f.room}</span>
-                  <span>分機 {f.ext}</span>
-                  {f.email && (
-                    <a href={`mailto:${f.email}`} className="font-medium text-sea underline-offset-4 hover:underline">
-                      {f.email}
-                    </a>
+              ))}
+            </div>
+          </aside>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {sorted.map((f) => {
+              const on = hit(f.topics)
+              return (
+                <article key={f.name} className={cn("flex flex-col rounded-[24px] bg-white p-6 transition-opacity duration-300", !on && "opacity-30")}>
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <h3 className="text-xl font-semibold">{f.name}</h3>
+                    <span className="text-[14px] text-muted">{f.title}</span>
+                    {f.isNew && <span className="rounded-full bg-tomato/12 px-2 py-0.5 text-[12px] font-semibold text-tomato">新進</span>}
+                  </div>
+                  {f.ask && (
+                    <p className="mt-3 text-[15px] leading-[1.75] text-ink/80">
+                      <span className="mr-1 font-semibold text-tomato">研究在問：</span>
+                      {f.ask}
+                    </p>
                   )}
-                </p>
-              </article>
-            )
-          })}
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {(f.topics.length ? f.topics : f.focus).map((x) => (
+                      <li key={x} className={cn("rounded-full px-2.5 py-1 text-[12px]", topic === x ? "bg-tomato text-white" : "bg-paper text-ink/70")}>
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-4 text-[13px] leading-relaxed text-muted">
+                    <p>{f.abroad ?? f.phd}</p>
+                    {(f.extra || f.note) && <p>{f.extra ?? f.note}</p>}
+                    <p className="mt-2 flex flex-wrap gap-x-4">
+                      <span>辦公室 {f.room}</span>
+                      <span>分機 {f.ext}</span>
+                      {f.email && (
+                        <a href={`mailto:${f.email}`} className="font-medium text-sea hover:underline">
+                          {f.email}
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
         <p className="reveal mt-6 text-[15px] leading-relaxed text-muted">
           其他合聘教授：{jointFaculty.joint.replace(/陳元皓（[^）]*）、?/, "")}。榮譽教授：{jointFaculty.emeritus}。最新資訊請見{" "}
