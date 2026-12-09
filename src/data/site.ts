@@ -180,8 +180,11 @@ export const journey = [
 
 /** 依「115 年度教師辦公室及研究室分機表」（0114 版）逐列照錄 */
 export const extensions: { who: string; ext: string; room: string; sub?: boolean }[] = [
+  { who: "施志勤 教授兼所長", ext: "18644", room: "6120" },
+  { who: "研究生　黃堃哲", ext: "18652", room: "6122", sub: true },
+  { who: "助理　吳軒萱、黃詩婷", ext: "18652", room: "6122", sub: true },
+  { who: "系辦公室（助教 曾浩宸）", ext: "18152", room: "6101" },
   { who: "黃翊恭 教授", ext: "18153 / 18670", room: "6102 / 6309" },
-  { who: "系辦公室 助教　曾浩宸", ext: "18152", room: "6101", sub: true },
   { who: "助理　陳映潔", ext: "18669", room: "6308", sub: true },
   { who: "吳錦楨 教授", ext: "18648 / 18987", room: "6266" },
   { who: "研究生　李欣曄、施佩嬅", ext: "18648", room: "6358", sub: true },
@@ -190,9 +193,6 @@ export const extensions: { who: string; ext: string; room: string; sub?: boolean
   { who: "研究生　張馨云", ext: "18650", room: "6359", sub: true },
   { who: "助理　陳德君", ext: "18653", room: "6268", sub: true },
   { who: "助理　盤彤", ext: "18643", room: "6356", sub: true },
-  { who: "施志勤 教授兼所長", ext: "18644", room: "6120" },
-  { who: "研究生　黃堃哲", ext: "18652", room: "6122", sub: true },
-  { who: "助理　吳軒萱、黃詩婷", ext: "18652", room: "6122", sub: true },
   { who: "施睿琥 副教授", ext: "18640", room: "6354" },
   { who: "研究生　陳宥燊", ext: "18641", room: "6353", sub: true },
   { who: "實驗室", ext: "18639", room: "6352", sub: true },
