@@ -63,7 +63,7 @@ const at = (deg: number, y: number, r = RING): [number, number, number] => [
 
 const ISLANDS: IslandSpot[] = [
   { id: "port", kind: "port", num: "01", label: "招生港", labelEn: "Admissions", section: "admissions", position: at(37, -0.3, 9.4), radius: 1.3, summary: "116 學年度碩士班招生：甄試 9 名、一般考試 2 名。名額、時程、報考資格、評分方式與常見問題。" },
-  { id: "welcome", kind: "home", num: "02", label: "迎新廣場", labelEn: "Welcome", section: "welcome", position: [0, 0, 0], radius: 2.2, summary: "上岸後的第一站：所長的話、教育宗旨，以及四大核心能力：知識、邏輯、語文、品德。" },
+  { id: "welcome", kind: "home", num: "02", label: "迎新廣場", labelEn: "Welcome", section: "welcome", position: [0, 0, 0], radius: 2.2, summary: "上岸後的第一站：給新生的話、教育宗旨，以及四大核心能力：知識、邏輯、語文、品德。" },
   { id: "faculty", kind: "lab", num: "03", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "8 位老師的研究主題地圖：神經、心血管、代謝、藥物開發、影像與資料。" },
   { id: "courses", kind: "academy", num: "04", label: "課程書院", labelEn: "Courses", section: "courses", position: at(66, -0.4), radius: 1.35, summary: "必修 19 ＋ 選修 11，最低畢業 30 學分；建議先修哪些課。" },
   { id: "advisor", kind: "lighthouse", num: "05", label: "導師燈塔", labelEn: "Advisor", section: "advisor", position: at(117, 0.4), radius: 1.25, summary: "開學前選指導教授：先參觀實驗室，再填 5 個志願。" },
@@ -376,7 +376,7 @@ export default function App() {
 
             <div className="mt-14 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
               <article className="reveal rounded-[26px] bg-white p-5 sm:rounded-[30px] sm:p-10">
-                <p className="text-[13px] text-muted">所長的話（節錄）</p>
+                <p className="text-[13px] text-muted">給新生的話（節錄自 115 學年度研究生學習手冊）</p>
                 <blockquote className="mt-4 font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-ink">
                   「{welcome.quote}」
                 </blockquote>
@@ -837,7 +837,7 @@ export default function App() {
                 <SocialIcon id={x.id} className="h-4 w-4" />
               </a>
             ))}
-          
+            <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
           </span>
         </div>
       </footer>
