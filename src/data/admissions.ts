@@ -230,7 +230,7 @@ export const facultyProfiles: Record<string, { ask: string; topics: string[]; ab
     ask: "結合奈米劑型設計與 AI 輔助藥物開發，並用更接近人體環境的 3D 細胞模型篩選藥物、驗證作用機轉。",
     topics: ["奈米劑型", "AI 藥物開發", "3D 細胞模型"],
     abroad: "美國加州大學洛杉磯分校（UCLA）生物工程博士",
-    email: "lochihhui@mail.ndmctsgh.edu.tw",
+    email: "lochihhui@mail.ndmutsgh.edu.tw",
   },
 }
 
