@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, ArrowUpRight, Check, Menu, Phone, Plus, X } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Anchor, Check, Menu, Phone, Plus, X } from "lucide-react"
 import { IslandHero, type IslandSpot, type VoyageMode } from "@/components/ui/island-hero"
 import { cn } from "@/lib/utils"
 import { img, type ImageKey } from "@/data/images"
@@ -967,6 +967,64 @@ function Checklist() {
   )
 }
 
+/** 手機版：兩條管道的流程圖 */
+function CompareFlow() {
+  const [t, setT] = React.useState<"a" | "b">("a")
+  const row = (item: string) => compareRows.find((r) => r.item === item)?.[t] ?? ""
+  const isA = t === "a"
+  const dot = isA ? "bg-sea" : "bg-tomato"
+  const txt = isA ? "text-sea" : "text-tomato"
+  const steps: { title: string; date?: string; detail?: string; weight?: string }[] = [
+    { title: "網路報名", date: row("報名期間"), detail: isA ? "同時上傳書面資料" : "報名時選定筆試科目" },
+    { title: isA ? "第一關：書面審查" : "第一關：筆試", weight: "50%", date: isA ? undefined : row("考試日").split(" ")[0], detail: row("第一關內容") },
+    { title: "第二關：口試", weight: "50%", date: isA ? row("考試日").replace(" 口試", "") : undefined, detail: isA ? undefined : "筆試當天接著進行" },
+    { title: "放榜", date: row("放榜") },
+    { title: "報到", date: row("報到") },
+  ]
+  return (
+    <div className="reveal mt-5 rounded-[24px] bg-white p-5 sm:hidden">
+      <div className="grid grid-cols-2 gap-1 rounded-full bg-paper p-1 text-[14px] font-semibold">
+        {(["a", "b"] as const).map((k) => (
+          <button
+            key={k}
+            onClick={() => setT(k)}
+            className={cn("flex h-10 items-center justify-center gap-2 rounded-full transition", t === k ? "bg-ink text-white" : "text-ink/60")}
+          >
+            <span className={cn("h-2 w-2 rounded-full", k === "a" ? "bg-sea" : "bg-tomato")} />
+            {k === "a" ? "甄試入學" : "一般考試"}
+          </button>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
+        <span className="rounded-full bg-paper px-3 py-1.5">名額 <b className="font-semibold">{row("名額")}</b></span>
+        <span className="rounded-full bg-paper px-3 py-1.5">{row("身分")}</span>
+      </div>
+      <ol className="relative mt-6">
+        {steps.map((s, i) => (
+          <li key={s.title} className="relative flex gap-4 pb-6 last:pb-0">
+            {i < steps.length - 1 && <span className="absolute left-[15px] top-8 bottom-0 w-[2px] bg-ink/10" />}
+            <span className={cn("relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[13px] font-semibold text-white", dot)}>{i + 1}</span>
+            <div className="min-w-0 flex-1 pt-1">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <p className="text-[16px] font-semibold">{s.title}</p>
+                {s.weight && <span className={cn("text-[13px] font-semibold", txt)}>佔 {s.weight}</span>}
+              </div>
+              {s.date && <p className="mt-1 inline-block rounded-md bg-paper px-2 py-0.5 text-[13px] tabular-nums text-ink/80">{s.date}</p>}
+              {s.detail && <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{s.detail}</p>}
+            </div>
+          </li>
+        ))}
+        <li className="relative mt-6 flex gap-4 rounded-[18px] bg-paper p-4">
+          <Anchor className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
+          <p className="text-[14px] leading-relaxed">
+            <b className="font-semibold">登島</b>：07.23 新生訓練 → 08.30 開學（預定）
+          </p>
+        </li>
+      </ol>
+    </div>
+  )
+}
+
 function AdmissionsBlock() {
   return (
     <section id="admissions" className="px-5 py-20 sm:px-8 sm:py-32">
@@ -987,28 +1045,8 @@ function AdmissionsBlock() {
           ))}
         </dl>
 
-        {/* comparison: stacked on phones */}
-        <div className="reveal mt-5 divide-y divide-ink/8 rounded-[24px] bg-white px-5 sm:hidden">
-          {compareRows.map((r) => (
-            <div key={r.item} className="py-3.5">
-              <p className="text-[13px] font-semibold text-muted">{r.item}</p>
-              <p className="mt-1.5 flex gap-2 text-[14px] leading-relaxed">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sea" />
-                <span>
-                  <b className="font-semibold">甄試　</b>
-                  {r.a}
-                </span>
-              </p>
-              <p className="mt-1 flex gap-2 text-[14px] leading-relaxed">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-tomato" />
-                <span>
-                  <b className="font-semibold">一般　</b>
-                  {r.b}
-                </span>
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* comparison: flow chart on phones */}
+        <CompareFlow />
         {/* comparison table */}
         <div className="reveal mt-5 hidden overflow-hidden rounded-[28px] bg-white sm:block">
           <div className="grid grid-cols-[6.5rem_1fr_1fr] border-b border-ink/10 bg-paper/60 text-[13px] font-semibold sm:grid-cols-[9rem_1fr_1fr]">
