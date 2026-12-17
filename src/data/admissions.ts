@@ -18,7 +18,7 @@ export const intro =
 
 /** 快速數字 */
 export const quickStats = [
-  { value: "11", unit: "名", label: "碩士班總名額", note: "甄試 9 ＋ 一般考試 2" },
+  { value: "11", unit: "名", label: "碩士班總名額", note: "簡章為甄試 9 ＋ 一般考試 2；甄試流用後，一般考試現為 6 名" },
   { value: "2", unit: "條", label: "入學管道", note: "甄試入學、一般考試入學" },
   { value: "22", unit: "系", label: "可報考的學系", note: "生醫、化學、農學等相關科系" },
   { value: "0", unit: "名", label: "軍費生名額", note: "全部為全時進修自費生" },
@@ -26,7 +26,7 @@ export const quickStats = [
 
 /** 兩條管道對照表：每一列是一個比較項目 */
 export const compareRows = [
-  { item: "名額", a: "9 名", b: "2 名（由甄試未招滿名額流用）" },
+  { item: "名額", a: "9 名", b: "6 名（含甄試未招滿流用名額，最新）" },
   { item: "身分", a: "全時進修自費生，不分組", b: "全時進修自費生，不分組" },
   { item: "第一關", a: "書面審查 50%", b: "筆試 50%" },
   {
@@ -230,7 +230,7 @@ export const facultyProfiles: Record<string, { ask: string; topics: string[]; ab
     ask: "結合奈米劑型設計與 AI 輔助藥物開發，並用更接近人體環境的 3D 細胞模型篩選藥物、驗證作用機轉。",
     topics: ["奈米劑型", "AI 藥物開發", "3D 細胞模型"],
     abroad: "美國加州大學洛杉磯分校（UCLA）生物工程博士",
-    email: "lochihhui@mail.ndmutsgh.edu.tw",
+    email: "lochihhui@mail.ndmctsgh.edu.tw",
   },
 }
 
