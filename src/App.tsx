@@ -62,7 +62,7 @@ const at = (deg: number, y: number, r = RING): [number, number, number] => [
 ]
 
 const ISLANDS: IslandSpot[] = [
-  { id: "port", kind: "port", num: "01", label: "招生港", labelEn: "Admissions", section: "admissions", position: at(37, -0.3, 9.4), radius: 1.3, summary: "116 學年度碩士班招生：甄試 9 名、一般考試 2 名。名額、時程、報考資格、評分方式與常見問題。" },
+  { id: "port", kind: "port", num: "01", label: "招生港", labelEn: "Admissions", section: "admissions", position: at(37, -0.3, 9.4), radius: 1.3, summary: "116 學年度碩士班招生：甄試 9 名、一般考試 6 名（含甄試流用）。名額、時程、報考資格、評分方式與常見問題。" },
   { id: "welcome", kind: "home", num: "02", label: "迎新廣場", labelEn: "Welcome", section: "welcome", position: [0, 0, 0], radius: 2.2, summary: "上岸後的第一站：給新生的話、教育宗旨，以及四大核心能力：知識、邏輯、語文、品德。" },
   { id: "faculty", kind: "lab", num: "03", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "8 位老師的研究主題地圖：神經、心血管、代謝、藥物開發、影像與資料。" },
   { id: "courses", kind: "academy", num: "04", label: "課程書院", labelEn: "Courses", section: "courses", position: at(66, -0.4), radius: 1.35, summary: "必修 19 ＋ 選修 11，最低畢業 30 學分；建議先修哪些課。" },
@@ -782,7 +782,7 @@ export default function App() {
                   <span className="font-serif font-normal italic tracking-[-0.01em]">下一站藥理所。</span>
                 </h1>
                 <p className="mt-7 max-w-xl text-[15px] leading-relaxed opacity-75">
-                  飛船還在雲海上，01 招生港就在前方。甄試 9 名、一般考試 2 名，點招生港看簡章；其他島嶼，等你錄取後登陸。
+                  飛船還在雲海上，01 招生港就在前方。甄試 9 名、一般考試 6 名（含甄試流用），點招生港看簡章；其他島嶼，等你錄取後登陸。
                 </p>
                 <div className="pointer-events-auto mt-6 flex flex-wrap gap-2">
                   <a href="#admissions" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white">
@@ -837,7 +837,7 @@ export default function App() {
                 <SocialIcon id={x.id} className="h-4 w-4" />
               </a>
             ))}
-            <span>著作權為國防醫學大學藥理學研究所所有，請勿轉載他用。</span>
+            <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
           </span>
         </div>
       </footer>
@@ -1315,6 +1315,24 @@ function FaqBlock() {
                 <dd className="text-[14px] text-white/55">{admissionsMeta.transit}</dd>
               </div>
             </dl>
+            <div className="mt-5 overflow-hidden rounded-[18px] ring-1 ring-white/10">
+              <iframe
+                title="國防醫學大學 Google 地圖"
+                src="https://www.google.com/maps?q=%E5%9C%8B%E9%98%B2%E9%86%AB%E5%AD%B8%E5%A4%A7%E5%AD%B8+%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E5%85%AD%E6%AE%B5161%E8%99%9F&z=16&hl=zh-TW&output=embed"
+                className="block h-[220px] w-full border-0 sm:h-[240px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E9%98%B2%E9%86%AB%E5%AD%B8%E5%A4%A7%E5%AD%B8+%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B0%91%E6%AC%8A%E6%9D%B1%E8%B7%AF%E5%85%AD%E6%AE%B5161%E8%99%9F"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-[13px] text-white/60 hover:text-white"
+            >
+              在 Google 地圖開啟、規劃路線 <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
             <ApplyButton className="mt-6" />
             <div className="mt-6 border-t border-white/10 pt-5">
               <p className="text-[13px] text-white/50">也可以先在社群上認識我們</p>
